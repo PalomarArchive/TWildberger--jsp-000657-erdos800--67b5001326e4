@@ -1,0 +1,47 @@
+[2026-12-18T19:20:54+00:00] Waiting for /tmp/lean_heavy_build.lock for /Users/<REDACTED_USER>/erdos-crypto/jsp-000657-erdos800...
+[2026-12-18T19:20:54+00:00] Acquired /tmp/lean_heavy_build.lock for /Users/<REDACTED_USER>/erdos-crypto/jsp-000657-erdos800
+=== [1/5] Metadata & Source Checks ===
+formalization.yaml contains no TEMPLATE values
+=== [2/5] lake build (LEAN_NUM_THREADS=3) ===
+⚠ [2600/2613] Replayed Challenge
+warning: Challenge.lean:72:8: declaration uses `sorry`
+warning: Challenge.lean:82:8: declaration uses `sorry`
+warning: Challenge.lean:91:8: declaration uses `sorry`
+warning: Challenge.lean:99:8: declaration uses `sorry`
+✔ [2603/2613] Built Erdos800.Embedding (30s)
+✔ [2605/2613] Built Erdos800 (1.4s)
+✔ [2608/2613] Built Solution (1.9s)
+ℹ [2611/2613] Built Audit (1.7s)
+info: Audit.lean:13:0: 'Erdos800Challenge.erdos_800' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:14:0: 'Erdos800Challenge.alon_1994_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:15:0: 'Erdos800Challenge.diagonalGraphRamsey_eq_multicolourRamsey_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Audit.lean:16:0: 'Erdos800Challenge.erdos_800_multicolour_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2613 jobs).
+=== [3/5] leanchecker & leanchecker-paranoid ===
+=== [4/5] Palomar bwrap lake comparator (Lean default + nanoda_bin + con-ron) ===
+Resolving dependencies
+Building Challenge
+⚠ [2486/2488] Replayed Challenge
+warning: Challenge.lean:72:8: declaration uses `sorry`
+warning: Challenge.lean:82:8: declaration uses `sorry`
+warning: Challenge.lean:91:8: declaration uses `sorry`
+warning: Challenge.lean:99:8: declaration uses `sorry`
+Build completed successfully (2488 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Erdos800Challenge.erdos_800, Erdos800Challenge.alon_1994_explicit, Erdos800Challenge.diagonalGraphRamsey_eq_multicolourRamsey_two, Erdos800Challenge.erdos_800_multicolour_two, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+Build completed successfully (2606 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Erdos800Challenge.erdos_800, Erdos800Challenge.alon_1994_explicit, Erdos800Challenge.diagonalGraphRamsey_eq_multicolourRamsey_two, Erdos800Challenge.erdos_800_multicolour_two, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running con-ron kernel on solution
+con-ron: accepted 9746 declarations (--verified)
+con-ron kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+=== [5/5] leanexport -> con-leche --verified --jobs=3 & lean4lean --import ===
+con-leche: accepted 9739 declarations (--verified)
+checked 9740 declarations
+=== ALL 6 KERNELS VERIFIED FOR /Users/<REDACTED_USER>/erdos-crypto/jsp-000657-erdos800 AT 2026-12-18T19:23:32+00:00 ===

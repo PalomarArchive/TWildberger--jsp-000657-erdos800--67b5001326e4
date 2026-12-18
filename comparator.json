@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos800Challenge.erdos_800",
+    "Erdos800Challenge.alon_1994_explicit",
+    "Erdos800Challenge.diagonalGraphRamsey_eq_multicolourRamsey_two",
+    "Erdos800Challenge.erdos_800_multicolour_two"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

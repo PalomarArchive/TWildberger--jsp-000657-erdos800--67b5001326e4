@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+title: "Erdős Problem 800 (JSP-000657): Alon's Linear Ramsey Theorem for Subdivided Graphs in Lean 4"
+message: "If you use this formalization, please cite it using the metadata from this file."
+type: software
+license: Apache-2.0
+authors:
+  - given-names: Tyler
+    family-names: Wildberger
+    orcid: "https://orcid.org/0009-0004-8896-0539"
+  - given-names: Anugya
+    family-names: Sood
+    affiliation: "Department of Philosophy, The Hebrew University of Jerusalem"
+    orcid: "https://orcid.org/0009-0007-0497-5998"
+repository-code: "https://github.com/TWildberger/jsp-000657-erdos800"
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalized mathematics
+  - graph Ramsey theory
+  - subdivided graphs
+  - dependent random choice
+  - Erdos problems
+  - Noga Alon
+abstract: >-
+  Unconditional Lean 4.36.0 formalization of Noga Alon's 1994 resolution (Journal of Graph Theory
+  18(4), 343-347) of Erdős Problem #800 (JSP-000657, conjectured by Burr and Erdős in 1975): every
+  n-vertex simple graph G with no two adjacent vertices of degree at least 3 satisfies
+  R(G) <= C * n for an absolute constant C > 0 (proved unconditionally with explicit constant
+  C = 524288 = 2^19 in both the complement-pair diagonalGraphRamsey and 2-edge-partition
+  multicolourRamsey formulations). This research was supported by the Israel Science Foundation
+  within the MAPATZ program (Grant No. 399/23).
