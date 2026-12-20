@@ -15,9 +15,12 @@ public import Mathlib.Tactic.Zify
 # Basic Ramsey Definitions, Equivalence Lemmas, and Partial Graph Copies
 
 Core definitions (`IsEdgeColouring`, `graphRamsey`, `diagonalGraphRamsey`, `multicolourRamsey`)
-matching `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey` verbatim, equivalence of
-`diagonalGraphRamsey G` and `multicolourRamsey G 2`, the `n = 0` empty-graph base case, and a
-non-dependent `PartialCopy` extension API used throughout the 3-stage embedding proof.
+adapted standalone over stock Mathlib from
+`FormalConjecturesForMathlib/Combinatorics/SimpleGraph/EdgeColouring.lean` and
+`FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Ramsey.lean` (commit
+`eba4bb653e77d345ced35adab1a25d20ca460701`), equivalence of `diagonalGraphRamsey G` and
+`multicolourRamsey G 2`, the `n = 0` empty-graph base case, and a non-dependent `PartialCopy`
+extension API used throughout the 3-stage embedding proof.
 -/
 
 @[expose] public section

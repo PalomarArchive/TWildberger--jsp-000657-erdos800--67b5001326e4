@@ -1,6 +1,6 @@
 # Public Mathematical Exposition & Specification Audit: Erdős Problem #800 (`JSP-000657`)
 
-**Title:** Alon's Linear Ramsey Theorem for Subdivided Graphs (`JSP-000657` / Erdős Problem #800)  
+**Title:** Linear Ramsey Numbers for Graphs Without Adjacent Vertices of Degree at Least Three (`JSP-000657` / Erdős Problem #800)  
 **Authors:** Tyler Wildberger ([ORCID: `0009-0004-8896-0539`](https://orcid.org/0009-0004-8896-0539))
 and Anugya Sood (*Department of Philosophy, The Hebrew University of Jerusalem*,
 [ORCID: `0009-0007-0497-5998`](https://orcid.org/0009-0007-0497-5998))  
@@ -14,37 +14,56 @@ and Anugya Sood (*Department of Philosophy, The Hebrew University of Jerusalem*,
 For a finite simple graph $G$, its **diagonal two-colour Ramsey number** $R(G) = R(G, G)$ is the
 least integer $N \ge 0$ such that every $2$-colouring of the edges of the complete graph $K_N$
 contains a monochromatic (not necessarily induced) copy of $G$. While $R(K_n)$ grows exponentially
-($2^{n/2} \le R(K_n) \le 4^n$), **Stefan A. Burr and Paul Erdős (1975)** launched a foundational
-program (*"On the magnitude of generalized Ramsey numbers for graphs"*, *Colloq. Math. Soc. János
-Bolyai* **10**, Vol. I, 215–240) classifying *Ramsey-linear* graph families—sparse families
-$\mathcal{F}$ for which an absolute constant $C > 0$ satisfies $R(G) \le C |V(G)|$ for all
-$G \in \mathcal{F}$.
+($2^{n/2} < R(K_n) \le 4^n$ for $n \ge 3$), **Stefan A. Burr and Paul Erdős (1975)** launched a
+foundational program (*"On the magnitude of generalized Ramsey numbers for graphs"*, *Infinite and
+Finite Sets*, Colloq. Math. Soc. János Bolyai **10**, Vol. I, 215–240) classifying *Ramsey-linear*
+graph families—sparse families $\mathcal{F}$ for which an absolute constant $C > 0$ satisfies
+$R(G) \le C |V(G)|$ for all $G \in \mathcal{F}$.
 
 Burr and Erdős conjectured that bounded-degree graphs (proved by Chvátal, Rödl, Szemerédi, and
-Trotter in 1983 via Szemerédi's Regularity Lemma) and, far more generally, **$d$-degenerate**
-graphs have linear Ramsey numbers. Because a $2$-degenerate graph can have unbounded maximum
-degree, Burr and Erdős singled out a decisive test problem—catalogued as
-**[Erdős Problem #800](https://www.erdosproblems.com/800)** (`JSP-000657`)—on $1$-subdivided
-graphs and graphs without adjacent vertices of degree at least $3$:
+Trotter in 1983 via Szemerédi's Regularity Lemma) and, more generally, **$d$-degenerate** graphs
+have linear Ramsey numbers. Because a $2$-degenerate graph can have unbounded maximum degree, Burr
+and Erdős specifically highlighted **$1$-subdivided graphs** (graphs obtained by subdividing every
+edge of an arbitrary base graph once) as a motivating family beyond bounded maximum degree, alongside
+the broader degree-defined question catalogued as
+**[Erdős Problem #800](https://www.erdosproblems.com/800)** (`JSP-000657`):
 
-> **Erdős Problem #800 (Burr–Erdős 1975; Alon 1994, Theorem 1.1):**  
+> **Erdős Problem #800 (Burr–Erdős 1975; resolved by Alon 1994, Theorem 1.1 at $\Delta = 2$):**  
 > *Does there exist an absolute constant $C > 0$ such that every $n$-vertex simple graph $G$
 > with no two adjacent vertices of degree $\ge 3$ satisfies*
 > $$R(G) \le C n\,?$$
 
-Erdős Problem #800 lies strictly beyond bounded-degree Ramsey theory for two reasons:
+It is important to distinguish the exact scopes of these two classes and of Alon's theorem:
+- **`1`-Subdivided Graphs vs. Graphs Without Adjacent Vertices of Degree $\ge 3$:** Every
+  $1$-subdivided graph is **necessarily bipartite** (between original vertices and degree-$2$
+  subdivision vertices), and therefore has no edge joining two vertices of degree $\ge 3$. However,
+  $1$-subdivided graphs form a **proper subclass** (a motivating family of examples) inside the
+  strictly larger class of graphs with no two adjacent vertices of degree $\ge 3$, which also
+  contains non-bipartite graphs such as the triangle $K_3$ (all vertices of degree $2$), odd cycles,
+  and triangle windmills sharing a single high-degree hub.
+- **Scope of Alon (1994, Theorem 1.1) vs. This Formalization's Explicit Constant $524288$:** In
+  *"Subdivided graphs have linear Ramsey numbers"* (*Journal of Graph Theory* **18**(4) (1994),
+  343–347, Theorem 1.1), **Noga Alon** proved more generally that for every fixed $\Delta \ge 1$
+  there exists a constant $c(\Delta)$ (with $c(\Delta) = 2^{O(\Delta \log \Delta)}$) such that every
+  $n$-vertex simple graph $G$ in which no edge joins two vertices both of degree $> \Delta$ satisfies
+  $R(G) \le c(\Delta) n$. Setting $\Delta = 2$ settles Erdős Problem #800 for the full class of
+  graphs with no two adjacent vertices of degree $\ge 3$ (and *a fortiori* for $1$-subdivided
+  graphs), using a common-neighbour second-moment argument that evolved into **Dependent Random
+  Choice (DRC)** (Kostochka–Rödl 2001, Fox–Sudakov 2011; Lee 2017 later settled the full Burr–Erdős
+  $d$-degenerate conjecture). Alon (1994) proves existence of $c(\Delta)$ without stating a numerical
+  constant at $\Delta = 2$; the specific constant **$C = 524288 = 2^{19}$** in
+  `alon_1994_explicit` is the explicit constant derived by the quantitative proof construction in
+  this Lean formalization.
+
+Erdős Problem #800 lies strictly beyond bounded-degree Ramsey theory for two structural reasons:
 1. **Unbounded Hub Degrees:** An $n$-vertex graph $G$ in this class may contain hubs of degree up
    to $n - 1$ (stars $K_{1, n-1}$, $K_{2, n-2}$, windmills, or the $1$-subdivision of
    $K_{\lfloor\sqrt{2n}\rfloor}$, which has $\Theta(\sqrt{n})$ hubs each of degree $\Theta(\sqrt{n})$),
    where Regularity Lemma blow-up bounds are exponential in $\Delta(G)$.
-2. **Non-Bipartiteness (Odd Cycles & Triangles):** $G$ need not be bipartite—for example, a
+2. **Non-Bipartiteness (Odd Cycles & Triangles):** Unlike $1$-subdivided graphs, a general graph $G$
+   with no two adjacent vertices of degree $\ge 3$ need not be bipartite—for example, $K_3$, a
    windmill of triangles sharing a hub of degree $n - 1$ whose rim vertices have degree $2$, or
    odd cycles built by connecting high-degree hubs along paths of degree-$2$ vertices.
-
-In *"Subdivided graphs have linear Ramsey numbers"* (*Journal of Graph Theory* **18**(4) (1994),
-343–347), **Noga Alon** resolved Erdős Problem #800 in the affirmative via an early common-neighbor
-second-moment technique that evolved into **Dependent Random Choice (DRC)** (Kostochka–Rödl 2001,
-Fox–Sudakov 2011; Lee 2017 later settled the full Burr–Erdős $d$-degenerate conjecture).
 
 ---
 
@@ -75,10 +94,10 @@ vertex $w \in V_2 \cup V_3$ satisfies $\deg_G(w) \le 2$**.
 
 ---
 
-## 3. Dichotomy & Multi-Scale Dependent Random Choice (`C = 524288 = 2^{19}`)
+## 3. Dichotomy & Quantitative Multi-Scale Dependent Random Choice (`C = 524288 = 2^{19}`)
 
-Any proof of $R(G) \le C n$ for $3$-chromatic graphs must navigate two opposite $2$-colourings of
-$K_N$ ($N = 524288 n$, $n \ge 1$):
+Any proof of $R(G) \le C n$ for $3$-chromatic graphs in this class must navigate opposite
+$2$-colourings of $K_N$ (instantiated in our formalization at $N = 524288 n$ for $n \ge 1$):
 
 | Host Colouring $(R, R^c)$ of $K_N$ | Behaviour of Majority Colour $\Gamma$ | How $G$ Embeds |
 | :--- | :--- | :--- |
@@ -120,13 +139,14 @@ and prunes the top half of bad-degree vertices to obtain $U_{\mathrm{clean}} \su
 $|U| \le 24 |U_{\mathrm{clean}}|$, $Q_1 \cdot \mathrm{badPairs}(U_{\mathrm{clean}}) \le |U_{\mathrm{clean}}|^2$,
 and $Q_1 \cdot \mathrm{badDeg}_{U_{\mathrm{clean}}}(x) \le |U_{\mathrm{clean}}|$.
 
-1. Applying `step_drc` ($Q_0 = 1 \to Q_1 = 1000$) to $V^*$ yields $A_1''$ ($M = |A_1''| \ge 2730 n$).
-   Assuming $\neg(G \sqsubseteq \Gamma^c)$, peeling $A_1''$ yields $A_1 \subseteq A_1''$ with
-   $|A_1| \ge 227 n$, $24 \deg_{\Gamma[A_1]}(x) > M$, and $1000 \cdot \mathrm{badDeg}_{A_1}(x) \le M$.
+1. Applying `step_drc` ($Q_0 = 1 \to Q_1 = 1000$, enabled by choosing $N = 524288 n \ge 512000 n$)
+   to $V^*$ yields $A_1''$ ($M = |A_1''| \ge 2730 n$). Assuming $\neg(G \sqsubseteq \Gamma^c)$,
+   peeling $A_1''$ yields $A_1 \subseteq A_1''$ with $|A_1| \ge 227 n$,
+   $24 \deg_{\Gamma[A_1]}(x) > M$, and $1000 \cdot \mathrm{badDeg}_{A_1}(x) \le M$.
 2. Iterating `step_drc` from $\widetilde{A}_0 = A_1$ with **$Q_k = 96^k$** ($512 \times 96 n \le N$)
    yields $A_1 = \widetilde{A}_0 \supseteq \widetilde{A}_1 \supseteq \widetilde{A}_2 \supseteq \cdots$
    with $8n \le 24^{k-1} |\widetilde{A}_k|$ and
-   $96^k \cdot \mathrm{badDeg}_{\widetilde{A}_k}(x) \le |\widetilde{A}_k|$ for all $k \ge 1$!
+   $96^k \cdot \mathrm{badDeg}_{\widetilde{A}_k}(x) \le |\widetilde{A}_k|$ for all $k \ge 1$.
 
 ### 3.3 Three-Stage Embedding (`Erdos800/Embedding.lean`)
 
@@ -135,7 +155,7 @@ and $Q_1 \cdot \mathrm{badDeg}_{U_{\mathrm{clean}}}(x) \le |U_{\mathrm{clean}}|$
    Inducting downward from $k = 2n + 1$ to $1$, each $u \in S_k \setminus S_{k+1}$ has $< 24^k$
    already-embedded bridge neighbours in $\widetilde{A}_k$, forbidding at most
    $\frac{1}{4}|\widetilde{A}_k| + (24/96)^k |\widetilde{A}_k| \le \frac{1}{2}|\widetilde{A}_k|$
-   slots! Isolated hubs $V_1 \setminus S_1$ then embed greedily into $A_1$.
+   slots. Isolated hubs $V_1 \setminus S_1$ then embed greedily into $A_1$.
 2. **Stage 2 (`stage2_embed_V2prime`):** Split $V_2$ into
    $V_{2,\mathrm{bridge}} = \{v \in V_2 : |N_G(v) \cap V_1| \ge 2\}$ and
    $V_2' = \{v \in V_2 : |N_G(v) \cap V_1| \le 1\}$. Each $v \in V_2'$ has $\le 1$ neighbour in $V_1$
@@ -149,30 +169,65 @@ and $Q_1 \cdot \mathrm{badDeg}_{U_{\mathrm{clean}}}(x) \le |U_{\mathrm{clean}}|$
 
 ---
 
-## 4. Formal Specification & Zero-Vacuity Audit (`Challenge.lean` / `Solution.lean`)
+## 4. Formal Specification, `FormalConjectures` Adaptation & Verification Audit
 
 | Exported Theorem (`Erdos800Challenge`) | Statement Summary | Status |
 | :--- | :--- | :---: |
 | `erdos_800` | $\exists C > 0,\ \forall n\ V\ G,\ |V| = n \to (\text{no adj deg} \ge 3) \to R(G) \le C n$ | Proved |
-| `alon_1994_explicit` | $\forall n\ V\ G,\ |V| = n \to (\text{no adj deg} \ge 3) \to R(G) \le 524288\,n$ | Proved |
+| `alon_1994_explicit` | $\forall n\ V\ G,\ |V| = n \to (\text{no adj deg} \ge 3) \to R(G) \le 524288\,n$ *(formalization's explicit constant $2^{19}$)* | Proved |
 | `diagonalGraphRamsey_eq_multicolourRamsey_two` | $\forall V\ G,\ \mathrm{diagonalGraphRamsey}\ G = \mathrm{multicolourRamsey}\ G\ 2$ | Proved |
 | `erdos_800_multicolour_two` | $\exists C > 0,\ \forall n\ V\ G,\ |V| = n \to (\text{no adj deg} \ge 3) \to R_2(G) \le C n$ | Proved |
 
-1. **Exact `FormalConjectures` Fidelity:** `IsEdgeColouring`, `graphRamsey`, `diagonalGraphRamsey`,
-   and `multicolourRamsey` match `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey`
-   verbatim (`rfl` definitional equality verified in `Solution.lean`), and `erdos_800` matches
-   `FormalConjectures/ErdosProblems/800.lean` token-for-token over universe-polymorphic `V : Type`.
-2. **Zero `Nat.sInf` Empty-Set Junk-Value Collapse (`n = 0` & `n ≥ 1`):** Although
-   `sInf (∅ : Set ℕ) = 0` in Mathlib, every upper bound in `Erdos800` invokes `Nat.sInf_le` on an
-   explicitly constructed witness $N = 524288 n$ in the Ramsey set (`N = 0` when `n = 0` via
-   `SimpleGraph.IsContained.of_isEmpty`), so the Ramsey set is demonstrably nonempty for all $G$.
+1. **Pinned `FormalConjectures` Adaptation & Intra-Repository `rfl` Checks:**
+   - Against [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/tree/eba4bb653e77d345ced35adab1a25d20ca460701)
+     at immutable commit `eba4bb653e77d345ced35adab1a25d20ca460701`
+     (`FormalConjectures/ErdosProblems/800.lean`,
+     `FormalConjecturesForMathlib/Combinatorics/SimpleGraph/EdgeColouring.lean`, and
+     `FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Ramsey.lean`), this repository builds
+     standalone over stock Mathlib `v4.36.0` without importing `FormalConjecturesUtil`. Accordingly,
+     `IsEdgeColouring`, `graphRamsey`, `diagonalGraphRamsey`, and `multicolourRamsey` are inlined
+     with identical mathematical bodies inside `namespace Erdos800Challenge` (`Challenge.lean` and
+     `Solution.lean`) and `namespace Erdos800` (`Erdos800/Basic.lean`) rather than `namespace
+     SimpleGraph` (writing `IsEdgeColouring (⊤ : SimpleGraph (Fin N)) c` rather than dot notation
+     `(⊤ : SimpleGraph (Fin N)).IsEdgeColouring c`), and `Erdos800Challenge.erdos_800` preserves the
+     exact binder and quantifier signature of `Erdos800.erdos_800` over universe-polymorphic
+     `V : Type` while omitting custom `@[category ...]` attributes.
+   - The private `rfl` lemmas in `Solution.lean` (`isEdgeColouring_eq`, `graphRamsey_eq`,
+     `diagonalGraphRamsey_eq`, `multicolourRamsey_eq`) check **intra-repository** definitional
+     equality between `Solution.lean`'s `Erdos800Challenge` definitions and `Erdos800/Basic.lean`'s
+     `Erdos800` definitions; `lake comparator` then checks `Solution` against `Challenge`, and
+     `Audit.lean` verifies the axiom footprint of the exported declarations in `Solution`.
+2. **Scope of the $N = 524288 n$ Witness & `Nat.sInf` Well-Definedness (`n = 0` & `n ≥ 1`):**
+   - Although `sInf (∅ : Set ℕ) = 0` in Mathlib, every upper bound in `alon_1994_explicit`,
+     `erdos_800`, and `erdos_800_multicolour_two` invokes `Nat.sInf_le` on the explicitly
+     constructed witness $N = 524288 n$ (`N = 0` when `n = 0` via
+     `SimpleGraph.IsContained.of_isEmpty`), certifying nonemptiness of the Ramsey witness set for
+     **every finite simple graph $G$ with no edge joining two vertices of degree $\ge 3$**.
+   - This linear $524288 n$ witness applies **strictly** to graphs satisfying that degree hypothesis:
+     for unrestricted finite graphs on $n$ vertices, $R(G) \le 524288 n$ is false (for instance, on
+     the $64$-vertex complete graph $K_{64}$, Erdős's 1947 probabilistic lower bound gives
+     $R(K_{64}) > 2^{64/2} = 2^{32} = 4{,}294{,}967{,}296 > 524{,}288 \times 64 = 33{,}554{,}432$).
+   - In `diagonalGraphRamsey_eq_multicolourRamsey_two` (which holds for **all** finite simple graphs
+     $G$), equality is proved by showing the two defining witness sets $\{N : \mathbb{N} \mid \dots\}$
+     coincide elementwise (`ext N`); nonemptiness of those sets for arbitrary finite $n$-vertex
+     graphs holds separately by classical finite Ramsey existence ($R(G) \le R(K_n) < \infty$).
 3. **Non-Induced Subgraph Containment (`SimpleGraph.IsContained`, `G ⊑ H`):** Stock Mathlib's
-   `Copy G H` (injective `SimpleGraph.Hom`) faithfully models standard graph-Ramsey containment
-   without erroneously requiring induced subgraphs.
-4. **Axiom & Six-Kernel Purity:** All four exported theorems use `[propext, Classical.choice,
-   Quot.sound]` exclusively (`0` `sorryAx`, `0` `Lean.ofReduceBool` / `Lean.trustCompiler`) and pass
-   all 6 independent proof kernels (`Lean v4.36.0`, `leanchecker`, `leanchecker-paranoid`,
-   `lean4lean`, `nanoda_bin`, `con-leche`, and `con-ron`).
+   `Copy G H` (injective `SimpleGraph.Hom`) models standard non-induced graph-Ramsey containment.
+4. **Axiom Footprint, Local Multi-Tool Replay & Palomar CI Verification:**
+   - All four exported theorems depend exclusively on `[propext, Classical.choice, Quot.sound]`
+     (`0` `sorryAx`, `0` `Lean.ofReduceBool` / `Lean.trustCompiler`).
+   - **Local author replay (`six_kernel_receipt.log`):** Verified locally via (i) `lake build` and
+     `Audit.lean` (`#print axioms`), (ii) `leanchecker` in both standard and `--paranoid` modes
+     (note that `leanchecker` and `leanchecker --paranoid` are two modes of the same checker driving
+     Lean's kernel rather than separate kernel implementations, executed outside `bwrap`),
+     (iii) `lake comparator` (the only phase run inside `bwrap` locally, checking `Solution` against
+     `Challenge` with Lean's default kernel, `nanoda_bin` / NanoDa, and `con-ron`), and
+     (iv) `leanexport` replay outside `bwrap` through `con-leche --verified` and
+     `lean4lean --import` (covering five distinct kernel implementations locally: `Lean v4.36.0`
+     default kernel, `lean4lean`, `NanoDa`, `con-leche`, and `con-ron`).
+   - **Independent Palomar verification:** Palomar GitHub Actions workflow `50512945304`
+     independently replayed `comparator.json` and recorded acceptance by **Lean's default kernel**,
+     **`con-ron`**, and **`NanoDa`**.
 
 ---
 

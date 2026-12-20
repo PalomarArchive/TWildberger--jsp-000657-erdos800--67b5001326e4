@@ -15,9 +15,11 @@ The Hebrew University of Jerusalem, ORCID: 0009-0007-0497-5998)
 Acknowledgements: This research was supported by the Israel Science Foundation within the MAPATZ
 program (Grant No. 399/23).
 
-The public definitions and theorem statements below match `Challenge.lean` verbatim (`0` dependency
-on `Challenge`, as required by `lake comparator`), and all four theorems are discharged
-unconditionally (`0` `sorry`s, `0` custom axioms, `0` `native_decide`) via `Erdos800`.
+The public definitions and theorem statements below match `Challenge.lean` (`0` dependency on
+`Challenge`, as required by `lake comparator`); the private `rfl` lemmas verify intra-repository
+definitional equality between these `Erdos800Challenge` definitions and `Erdos800/Basic.lean`'s
+`Erdos800` definitions, and all four theorems are discharged unconditionally (`0` `sorry`s,
+`0` custom axioms, `0` `native_decide`) via `Erdos800`.
 -/
 
 @[expose] public section
@@ -61,7 +63,7 @@ private lemma diagonalGraphRamsey_eq : @diagonalGraphRamsey = @Erdos800.diagonal
 private lemma multicolourRamsey_eq : @multicolourRamsey = @Erdos800.multicolourRamsey :=
   rfl
 
-/-- **Erdős Problem #800 (`FormalConjectures/ErdosProblems/800.lean`, Burr–Erdős 1975 / Alon 1994):**
+/-- **Erdős Problem #800 (adapted from `FormalConjectures/ErdosProblems/800.lean` @ `eba4bb653e77d345ced35adab1a25d20ca460701`, Burr–Erdős 1975 / Alon 1994):**
 There exists an absolute constant `C > 0` such that every `n`-vertex simple graph `G` with no two
 adjacent vertices of degree `≥ 3` satisfies `R(G) ≤ C * n`. -/
 theorem erdos_800 :
@@ -71,9 +73,11 @@ theorem erdos_800 :
       (diagonalGraphRamsey G : ℝ) ≤ C * n :=
   Erdos800.erdos_800
 
-/-- **Alon (1994) Explicit-Constant Linear Ramsey Bound (`R(G) ≤ 524288 * n`):**
+/-- **Quantitative Explicit-Constant Linear Ramsey Bound (`R(G) ≤ 524288 * n`):**
 For every `n`-vertex simple graph `G` with no two adjacent vertices of degree `≥ 3`,
-`diagonalGraphRamsey G ≤ 524288 * n` (`524288 = 2 ^ 19`). -/
+`diagonalGraphRamsey G ≤ 524288 * n`, where `524288 = 2 ^ 19` is the explicit constant derived by
+this formalization's quantitative implementation of Alon's 1994 method (Alon's Theorem 1.1 proves
+existence of `c(Δ)` without stating `524288`). -/
 theorem alon_1994_explicit :
     ∀ (n : ℕ) (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],
       Fintype.card V = n →

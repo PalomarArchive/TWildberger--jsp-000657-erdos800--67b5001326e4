@@ -864,12 +864,13 @@ theorem stage3_embed_rest {V : Type*} [DecidableEq V] [Fintype V]
   exact (pFull.castDom huniv).toIsContained
 
 /-!
-### Main Assembly: Alon (1994) Explicit Linear Bound & Erdős Problem #800
+### Main Assembly: Quantitative Explicit Linear Bound (`C = 524288`) & Erdős Problem #800
 -/
 
-/-- **Alon (1994) Explicit-Constant Linear Ramsey Bound (`R(G) ≤ 524288 * n`):**
+/-- **Quantitative Explicit-Constant Linear Ramsey Bound (`R(G) ≤ 524288 * n`):**
 Every `n`-vertex simple graph `G` with no two adjacent vertices of degree `≥ 3` satisfies
-`diagonalGraphRamsey G ≤ 524288 * n`. -/
+`diagonalGraphRamsey G ≤ 524288 * n` (where `524288 = 2 ^ 19` is derived by this formalization's
+quantitative implementation of Alon's 1994 method). -/
 theorem alon_1994_explicit :
     ∀ (n : ℕ) (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],
       Fintype.card V = n →

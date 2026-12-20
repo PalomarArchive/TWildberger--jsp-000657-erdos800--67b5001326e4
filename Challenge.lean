@@ -11,27 +11,35 @@ public import Mathlib.Order.Lattice.Nat
 
 Unconditional challenge statements for [Erdős Problem #800](https://www.erdosproblems.com/800)
 (`JSP-000657`, *Linear Ramsey numbers of graphs with no two adjacent vertices of degree ≥ 3*,
-conjectured by Burr and Erdős 1975 and proved by Noga Alon 1994):
+originating from Burr and Erdős 1975 and resolved by Noga Alon 1994):
 
 > *If $G$ is a graph on $n$ vertices which has no two adjacent vertices of degree $\ge 3$, then*
 > $$R(G) \ll n,$$
 > *where the implied constant is absolute.*
 
-Resolved completely in the affirmative by **Noga Alon (1994)**, *"Subdivided graphs have linear
-Ramsey numbers"*, *Journal of Graph Theory* **18**(4), 343–347.
+Resolved in the affirmative by **Noga Alon (1994)**, *"Subdivided graphs have linear Ramsey
+numbers"*, *Journal of Graph Theory* **18**(4), 343–347, Theorem 1.1 (at $\Delta = 2$; note that
+$1$-subdivided graphs are bipartite and form a proper motivating subclass of graphs without
+adjacent vertices of degree $\ge 3$).
 
-### Specification Fidelity & Non-Vacuity Notes
-- **Exact `FormalConjectures` Fidelity (`ErdosProblems/800.lean` & `SimpleGraph/Ramsey.lean`):**
-  `IsEdgeColouring`, `graphRamsey`, `diagonalGraphRamsey`, and `multicolourRamsey` reproduce
-  `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring` and
-  `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey` verbatim against stock Mathlib's
-  `SimpleGraph.Copy` (`SimpleGraph.IsContained`, `G ⊑ H`), and `erdos_800` matches
-  `FormalConjectures/ErdosProblems/800.lean` token-for-token.
-- **Boundary & Well-Definedness Audit (`n = 0` and `sInf` on `ℕ`):**
-  For any finite graph `G` on `n` vertices, the set of `N : ℕ` for which every 2-colouring of `K_N`
-  contains a monochromatic copy of `G` is nonempty (e.g. `N = 524288 * n`, and `N = 0` when `n = 0`
-  since `IsEmpty V` implies `G ⊑ C` on `Fin 0`), so `sInf` never evaluates to the empty-set junk
-  value `0` on a vacuous predicate.
+### Specification Adaptation & Non-Vacuity Notes
+- **Pinned `FormalConjectures` Adaptation (`eba4bb653e77d345ced35adab1a25d20ca460701`):**
+  To remain standalone over stock Mathlib (`0` dependency on `FormalConjecturesUtil`),
+  `IsEdgeColouring`, `graphRamsey`, `diagonalGraphRamsey`, and `multicolourRamsey` inline the
+  mathematical bodies of `FormalConjecturesForMathlib/Combinatorics/SimpleGraph/EdgeColouring.lean`
+  and `FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Ramsey.lean` (at commit
+  `eba4bb653e77d345ced35adab1a25d20ca460701`) inside `namespace Erdos800Challenge` rather than
+  `namespace SimpleGraph`, and `erdos_800` preserves the exact binder and quantifier structure of
+  `FormalConjectures/ErdosProblems/800.lean` at that commit while omitting custom `@[category ...]`
+  attributes.
+- **Boundary & `Nat.sInf` Well-Definedness (`n = 0` and `sInf` on `ℕ`):**
+  For every `n`-vertex simple graph `G` **with no edge joining two vertices of degree `≥ 3`**, the
+  set of `N : ℕ` for which every 2-colouring of `K_N` contains a monochromatic copy of `G` is
+  witnessed constructively by `N = 524288 * n` (`N = 0` when `n = 0` since `IsEmpty V` implies
+  `G ⊑ C` on `Fin 0`); an unrestricted `524288 * n` bound does not hold for arbitrary graphs (e.g.
+  `R(K_64) > 2 ^ 32 > 524288 * 64`), for which finite Ramsey existence `R(G) ≤ R(K_n) < ∞` supplies
+  nonemptiness separately. Thus `sInf` never evaluates to the empty-set junk value `0` on a vacuous
+  predicate.
 
 This challenge specification imports stock Mathlib exclusively (`0` project imports, `0` `sorry`s
 in definitions).
@@ -66,7 +74,7 @@ noncomputable def multicolourRamsey {V : Type*} (G : SimpleGraph V) (k : ℕ) : 
   sInf {N : ℕ | ∀ c : Fin k → SimpleGraph (Fin N),
     IsEdgeColouring (⊤ : SimpleGraph (Fin N)) c → ∃ i, G ⊑ c i}
 
-/-- **Erdős Problem #800 (`FormalConjectures/ErdosProblems/800.lean`, Burr–Erdős 1975 / Alon 1994):**
+/-- **Erdős Problem #800 (adapted from `FormalConjectures/ErdosProblems/800.lean` @ `eba4bb653e77d345ced35adab1a25d20ca460701`, Burr–Erdős 1975 / Alon 1994):**
 There exists an absolute constant `C > 0` such that every `n`-vertex simple graph `G` with no two
 adjacent vertices of degree `≥ 3` satisfies `R(G) ≤ C * n`. -/
 theorem erdos_800 :
@@ -76,9 +84,11 @@ theorem erdos_800 :
       (diagonalGraphRamsey G : ℝ) ≤ C * n := by
   sorry
 
-/-- **Alon (1994) Explicit-Constant Linear Ramsey Bound (`R(G) ≤ 524288 * n`):**
+/-- **Quantitative Explicit-Constant Linear Ramsey Bound (`R(G) ≤ 524288 * n`):**
 For every `n`-vertex simple graph `G` with no two adjacent vertices of degree `≥ 3`,
-`diagonalGraphRamsey G ≤ 524288 * n` (`524288 = 2 ^ 19`). -/
+`diagonalGraphRamsey G ≤ 524288 * n`, where `524288 = 2 ^ 19` is the explicit constant derived by
+this formalization's quantitative implementation of Alon's 1994 method (Alon's Theorem 1.1 proves
+existence of `c(Δ)` without stating `524288`). -/
 theorem alon_1994_explicit :
     ∀ (n : ℕ) (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],
       Fintype.card V = n →

@@ -1,15 +1,23 @@
 version: v0.4
 project:
-  name: 'Erdős Problem 800: Alon''s Linear Ramsey Theorem for Subdivided Graphs'
+  name: 'Erdős Problem 800 (JSP-000657): Linear Ramsey Numbers for Graphs Without Adjacent Vertices of Degree at Least Three'
   description: >-
     Unconditional, sorry-free, custom-axiom-free, and native_decide-free Lean 4.36.0 formalization
-    of Noga Alon's 1994 resolution (Journal of Graph Theory 18(4), 343-347) of JSP-000657 and Erdős
-    Problem 800 (conjectured by Burr and Erdős in 1975): every n-vertex simple graph G with no two
-    adjacent vertices of degree at least 3 has diagonal two-colour Ramsey number R(G) <= C * n for an
-    absolute constant C > 0 (proved with explicit power-of-two constant C = 524288 = 2^19). Proves
-    both the complement-pair formulation (diagonalGraphRamsey G, matching
-    FormalConjectures/ErdosProblems/800.lean token-for-token) and the 2-edge-partition formulation
-    (multicolourRamsey G 2), together with their exact equivalence for all finite simple graphs.
+    over stock Mathlib of Noga Alon's 1994 resolution (Journal of Graph Theory 18(4), 343-347,
+    Theorem 1.1 at Delta = 2) of JSP-000657 / Erdős Problem 800 (originating from Burr and Erdős,
+    1975): there exists an absolute constant C > 0 such that every n-vertex simple graph G in which
+    no edge joins two vertices of degree at least 3 has diagonal two-colour Ramsey number
+    R(G) <= C * n. Alon (1994, Theorem 1.1) proves existence of a linear constant c(Delta) without
+    stating a numerical value at Delta = 2; the quantitative multi-scale Dependent Random Choice
+    construction in this Lean formalization derives the explicit constant C = 524288 = 2^19 for all
+    n-vertex simple graphs with no two adjacent vertices of degree at least 3 (an unrestricted
+    524288 * n bound fails for general graphs, e.g. on the 64-vertex complete graph K_64 where
+    R(K_64) > 2^32 > 524288 * 64). Proves both the complement-pair formulation
+    (Erdos800Challenge.erdos_800, adapted standalone over stock Mathlib from
+    FormalConjectures/ErdosProblems/800.lean at commit eba4bb653e77d345ced35adab1a25d20ca460701)
+    and the 2-edge-partition formulation (Erdos800Challenge.erdos_800_multicolour_two), together
+    with the explicit quantitative bound Erdos800Challenge.alon_1994_explicit and the equivalence
+    diagonalGraphRamsey G = multicolourRamsey G 2 for all finite simple graphs G.
   authors:
   - Tyler Wildberger
   - Anugya Sood
@@ -33,12 +41,17 @@ sources:
   type: paper
   relationship: formalizes
   id: https://doi.org/10.1002/jgt.3190180406
-  location: https://doi.org/10.1002/jgt.3190180406
+  location: 'Journal of Graph Theory 18(4) (1994), 343-347, Theorem 1.1 (Delta = 2 case)'
   note: >-
-    Formalizes Alon's 1994 theorem (J. Graph Theory 18(4), 343-347, Theorem 1.1) proving R(G) <= C * n
-    for every n-vertex graph G with no two adjacent vertices of degree >= 3, via a component-free
-    fixed-H 3-colouring induction, a Golden Embedding Lemma and potential-function minimum-internal-degree
-    peeling dichotomy, and a purely deterministic multi-scale Dependent Random Choice hierarchy.
+    Alon's Theorem 1.1 proves that for every fixed Delta >= 1 there exists a constant c(Delta) such
+    that every n-vertex graph G in which no edge joins two vertices of degree > Delta satisfies
+    R(G) <= c(Delta) * n (without stating an explicit numerical constant such as 524288). Specializing
+    to Delta = 2 resolves Erdős Problem 800 for all graphs with no two adjacent vertices of degree
+    >= 3 (including, as a proper bipartite subclass, all 1-subdivided graphs). This formalization
+    implements Alon's linear-Ramsey method via a component-free fixed-H 3-colouring induction, a
+    Golden Embedding Lemma and potential-function minimum-internal-degree peeling dichotomy, and a
+    deterministic multi-scale Dependent Random Choice hierarchy that yields the formalization's
+    explicit constant C = 524288 = 2^19.
 - title: 'On the magnitude of generalized Ramsey numbers for graphs'
   authors:
   - Stefan A. Burr
@@ -46,37 +59,45 @@ sources:
   type: paper
   relationship: background
   id: https://users.renyi.hu/~p_erdos/1975-09.pdf
-  location: https://users.renyi.hu/~p_erdos/1975-09.pdf
+  location: 'Infinite and Finite Sets (Colloq. Math. Soc. János Bolyai 10, Keszthely, 1973), Vol. I (1975), 215-240'
   note: >-
-    Original 1975 Burr-Erdős paper (Infinite and Finite Sets, Colloq. Math. Soc. János Bolyai 10,
-    Vol. I, 215-240) initiating the theory of Ramsey-linear sparse graph families and conjecturing
-    that 1-subdivided graphs (equivalently graphs with no two adjacent vertices of degree >= 3) have
-    linear Ramsey numbers.
+    Foundational 1975 Burr-Erdős paper initiating the systematic study of Ramsey-linear graph
+    families, conjecturing linear Ramsey numbers for bounded-degree and d-degenerate graphs, and
+    highlighting 1-subdivided graphs—which are necessarily bipartite and form a proper motivating
+    subclass inside the broader class of graphs with no two adjacent vertices of degree >= 3 (which
+    also includes non-bipartite graphs such as K_3)—as a key test case beyond bounded maximum degree.
 - title: 'Erdős Problem #800'
   authors:
   - Thomas F. Bloom
-  - Stefan A. Burr
-  - Paul Erdős
-  - Noga Alon
   type: web
   relationship: background
   id: https://www.erdosproblems.com/800
   location: https://www.erdosproblems.com/800
   note: >-
-    Problem page tracking Erdős Problem 800 (JSP-000657) on linear Ramsey numbers of graphs without
-    adjacent vertices of degree at least 3.
+    Catalogue entry for Erdős Problem 800 (JSP-000657): whether R(G) <= C * n holds with an absolute
+    constant C > 0 for every n-vertex graph G with no two adjacent vertices of degree at least 3
+    (posed by Burr and Erdős, solved by Alon 1994).
 related_formalizations:
-- id: https://github.com/google-deepmind/formal-conjectures
-  relationship: proves_conjecture_from
+- id: https://github.com/google-deepmind/formal-conjectures/tree/eba4bb653e77d345ced35adab1a25d20ca460701
+  relationship: adapts
   note: >-
-    Matches the exact statement of Erdos800.erdos_800 in FormalConjectures/ErdosProblems/800.lean and
-    the Ramsey definitions in FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Ramsey.lean.
+    Adapts the theorem statement Erdos800.erdos_800 from FormalConjectures/ErdosProblems/800.lean
+    and the definitions SimpleGraph.IsEdgeColouring, SimpleGraph.graphRamsey,
+    SimpleGraph.diagonalGraphRamsey, and SimpleGraph.multicolourRamsey from
+    FormalConjecturesForMathlib/Combinatorics/SimpleGraph/EdgeColouring.lean and
+    FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Ramsey.lean (at immutable commit
+    eba4bb653e77d345ced35adab1a25d20ca460701) into a standalone stock-Mathlib v4.36.0 development
+    inside namespace Erdos800Challenge (Challenge.lean / Solution.lean) and namespace Erdos800
+    (Erdos800/Basic.lean), without importing FormalConjecturesUtil or its custom @[category ...]
+    attributes.
 status:
   scope: >-
     Complete, sorry-free, stock-Mathlib Lean 4.36.0 formalization of all four challenge theorems in
-    Erdos800Challenge: erdos_800, alon_1994_explicit (R(G) <= 524288 * n),
-    diagonalGraphRamsey_eq_multicolourRamsey_two, and erdos_800_multicolour_two (0 sorrys, 0 custom
-    axioms, 0 native_decide).
+    Erdos800Challenge: erdos_800, alon_1994_explicit (proving R(G) <= 524288 * n for every n-vertex
+    simple graph G with no two adjacent vertices of degree >= 3, where 524288 = 2^19 is the explicit
+    constant derived by this formalization's quantitative proof),
+    diagonalGraphRamsey_eq_multicolourRamsey_two (for all finite simple graphs G), and
+    erdos_800_multicolour_two (0 sorrys, 0 custom axioms, 0 native_decide).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -90,39 +111,64 @@ automation:
     - Gemini 3 Pro
     framework: Google Antigravity
     tool_setup: >-
-      First-principles stock-Mathlib Lean 4.36.0 formalization (zero native_decide, zero probability
-      spaces) verified across all six independent proof kernels (Lean default kernel, leanchecker,
-      leanchecker-paranoid, lean4lean, nanoda_bin, con-leche, and con-ron) under bubblewrap.
+      Standalone stock-Mathlib Lean 4.36.0 formalization (zero native_decide, zero probability
+      spaces). Verified locally via (1) lake build and Audit.lean (#print axioms), (2) leanchecker
+      in both standard and --paranoid modes (two modes of the same checker driving Lean's kernel,
+      run outside bwrap), (3) lake comparator inside bwrap (replaying through Lean's default kernel,
+      nanoda_bin / NanoDa, and con-ron), and (4) leanexport replay through con-leche --verified and
+      lean4lean --import outside bwrap (five distinct kernel implementations locally); independently
+      verified by Palomar GitHub Actions workflow 50512945304 across Lean's default kernel, con-ron,
+      and NanoDa.
 fidelity:
-  divergences: []
+  divergences: >-
+    To remain standalone over stock Mathlib v4.36.0 without importing FormalConjecturesUtil,
+    IsEdgeColouring, graphRamsey, diagonalGraphRamsey, and multicolourRamsey are inlined with
+    identical mathematical bodies inside namespace Erdos800Challenge (and namespace Erdos800) rather
+    than namespace SimpleGraph (writing IsEdgeColouring (⊤ : SimpleGraph (Fin N)) c in place of dot
+    notation), and Erdos800Challenge.erdos_800 omits FormalConjectures' custom @[category ...]
+    attributes while preserving the exact quantifier and binder structure of
+    FormalConjectures/ErdosProblems/800.lean at commit eba4bb653e77d345ced35adab1a25d20ca460701. The
+    companion theorem Erdos800Challenge.alon_1994_explicit records the explicit constant 524288 =
+    2^19 produced by this formalization's quantitative multi-scale Dependent Random Choice proof
+    (Alon's 1994 Theorem 1.1 proves existence of c(Delta) without stating 524288).
 review:
-  status: Co-author audited for exact FormalConjectures specification fidelity, n = 0 empty-graph boundary behaviour, and six-kernel replay in Lean 4.36.0.
+  status: >-
+    Co-author audited for specification alignment against FormalConjectures/ErdosProblems/800.lean
+    (commit eba4bb653e77d345ced35adab1a25d20ca460701), non-vacuity of Nat.sInf under the
+    no-adjacent-degree-at-least-3 hypothesis (including n = 0), local multi-tool replay, and
+    Palomar workflow 50512945304 verification.
   reviewers:
   - Tyler Wildberger
   - Anugya Sood (Department of Philosophy, The Hebrew University of Jerusalem)
 alignment:
   namespace: Erdos800Challenge
   statements:
-  - source: 'Burr-Erdős (1975) / Alon (1994), J. Graph Theory 18(4), 343-347, Theorem 1.1 (FormalConjectures erdos_800)'
+  - source: 'Burr-Erdős (1975) / Alon (1994), J. Graph Theory 18(4), 343-347, Theorem 1.1 at Delta = 2 (adapted from FormalConjectures/ErdosProblems/800.lean @ eba4bb653e77d345ced35adab1a25d20ca460701)'
     lean: Erdos800Challenge.erdos_800
     module: Solution
     status: proved
-    note: Existence of C > 0 such that diagonalGraphRamsey G <= C * n for every n-vertex graph G with no two adjacent vertices of degree >= 3.
-  - source: 'Alon (1994), J. Graph Theory 18(4), 343-347, Theorem 1.1 (explicit natural-number constant C = 524288)'
+    note: Existence of C > 0 such that diagonalGraphRamsey G <= C * n for every n-vertex simple graph G with no two adjacent vertices of degree >= 3.
+  - source: 'Quantitative explicit-constant refinement (C = 524288 = 2^19 derived in this formalization following Alon 1994, Theorem 1.1 at Delta = 2)'
     lean: Erdos800Challenge.alon_1994_explicit
     module: Solution
     status: proved
-    note: Explicit natural-number bound diagonalGraphRamsey G <= 524288 * n for all n >= 0 and all n-vertex graphs G with no two adjacent vertices of degree >= 3.
+    note: >-
+      Explicit natural-number bound diagonalGraphRamsey G <= 524288 * n for every n >= 0 and every
+      n-vertex simple graph G in which no edge joins two vertices of degree >= 3 (where 524288 is
+      derived by this formalization's proof construction rather than stated in Alon 1994).
   - source: 'Equivalence of complement-pair and 2-edge-partition diagonal graph Ramsey numbers'
     lean: Erdos800Challenge.diagonalGraphRamsey_eq_multicolourRamsey_two
     module: Solution
     status: proved
-    note: Exact equality diagonalGraphRamsey G = multicolourRamsey G 2 for every finite simple graph G.
-  - source: 'Alon (1994), J. Graph Theory 18(4), 343-347, Theorem 1.1 (2-edge-partition multicolourRamsey formulation)'
+    note: >-
+      Exact equality diagonalGraphRamsey G = multicolourRamsey G 2 for every finite simple graph G
+      (proved by set equality of their defining Ramsey witness sets, which are nonempty for every
+      finite graph by classical finite Ramsey existence).
+  - source: 'Alon (1994), J. Graph Theory 18(4), 343-347, Theorem 1.1 at Delta = 2 (2-edge-partition multicolourRamsey formulation)'
     lean: Erdos800Challenge.erdos_800_multicolour_two
     module: Solution
     status: proved
-    note: Existence of C > 0 such that multicolourRamsey G 2 <= C * n for every n-vertex graph G with no two adjacent vertices of degree >= 3.
+    note: Existence of C > 0 such that multicolourRamsey G 2 <= C * n for every n-vertex simple graph G with no two adjacent vertices of degree >= 3.
 acknowledgements: >-
   This research was supported by the Israel Science Foundation within the MAPATZ program
   (Grant No. 399/23). We also thank Noga Alon, Thomas F. Bloom (erdosproblems.com), the Formal
